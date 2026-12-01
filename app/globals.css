@@ -217,3 +217,13 @@ button:not(.cartoon-btn):not(:disabled):active { transform: scale(.93) !importan
   .sky-cloud, .sky-bob, .sky-twinkle, .sky-dot, .sky-hop, .sky-wobble, .title-float, .hero-bounce, .confetti,
   .title-wave, .egg-hop, .cartoon-cell-valid, .arrow-nudge-l, .arrow-nudge-r, .think-dot { animation: none !important; }
 }
+
+/* ── Trainer motion ── */
+@keyframes tag-pop { 0% { transform: translateX(-50%) scale(0); opacity: 0; } 70% { transform: translateX(-50%) scale(1.2); opacity: 1; } 100% { transform: translateX(-50%) scale(1); } }
+.tag-pop { animation: tag-pop .3s cubic-bezier(.3,1.6,.5,1) backwards; }
+span.tag-pop:not(.absolute) { animation-name: pop-in; }
+@keyframes best-glow { 0%,100% { box-shadow: 4px 4px 0 #B07D00, 0 0 0 0 rgba(253,203,110,.9); } 50% { box-shadow: 4px 4px 0 #B07D00, 0 0 0 6px rgba(253,203,110,.35); } }
+.best-glow { animation: best-glow 1s ease-in-out infinite; }
+@keyframes egg-wiggle { 0%,70%,100% { transform: rotate(0); } 80% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); } }
+.egg-wiggle { animation: egg-wiggle 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .best-glow, .egg-wiggle { animation: none !important; } }

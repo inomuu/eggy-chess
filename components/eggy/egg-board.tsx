@@ -16,7 +16,7 @@ export function Egg({ cell, scale = 1, face }: { cell: number; scale?: number; f
 
 const BURST = ["#FDCB6E", "#FFFFFF", "#A29BFE", "#55EFC4", "#FF9FB3", "#74B9FF", "#FDCB6E", "#FFFFFF"]
 
-function Burst({ seed }: { seed: number }) {
+export function Burst({ seed }: { seed: number }) {
   return (
     <>
       {BURST.map((color, i) => {
