@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
-import { Press_Start_2P } from 'next/font/google'
+import { Nunito, Press_Start_2P } from 'next/font/google'
 import './globals.css'
 
 const pixelFont = Press_Start_2P({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-pixel',
+})
+
+const uiFont = Nunito({
+  weight: ['600', '800'],
+  subsets: ['latin'],
+  variable: '--font-ui',
 })
 
 const SITE_URL = 'https://inomuu.github.io/eggy-chess'
@@ -43,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={pixelFont.variable}>{children}</body>
+      <body className={`${pixelFont.variable} ${uiFont.variable}`}>{children}</body>
     </html>
   )
 }
