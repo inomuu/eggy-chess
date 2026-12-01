@@ -93,11 +93,13 @@ function Match({ onMenu }: { onMenu: () => void }) {
         </div>
 
         <div className="flex flex-col w-full sm:w-[200px]" style={{ background: "#FFF8E7" }}>
-          <div className="flex items-center justify-center gap-1.5 py-2.5 px-2 text-[8px] border-b-[3px] text-white"
+          <div className="flex items-center justify-center gap-1.5 py-2.5 px-2 text-[8px] border-b-[3px] text-white overflow-hidden transition-colors duration-300"
             style={{ background: g.side === 1 ? "#6C5CE7" : "#E2557A", borderColor: INK, textShadow: "1px 1px 0 rgba(0,0,0,.35)" }}>
-            <span style={{ color: "#FFE08A" }}>◆</span>
-            {g.over ? "GAME OVER" : thinking ? "CPU — THINKING" : `P${g.side} — PICK EGG`}
-            <span style={{ color: "#FFE08A" }}>◆</span>
+            <span key={`${g.side}-${!!g.over}-${thinking}`} className="turn-in flex items-center gap-1.5">
+              <span className="sky-twinkle" style={{ color: "#FFE08A" }}>◆</span>
+              {g.over ? "GAME OVER" : thinking ? <>CPU — THINKING<ThinkDots /></> : `P${g.side} — PICK EGG`}
+              <span className="sky-twinkle" style={{ color: "#FFE08A", animationDelay: "1.6s" }}>◆</span>
+            </span>
           </div>
 
           <div className="flex-1 flex flex-row sm:flex-col justify-around items-end sm:items-stretch px-2 py-3 sm:py-2 gap-1">
@@ -109,7 +111,9 @@ function Match({ onMenu }: { onMenu: () => void }) {
                     aria-label={`${SIZE_KEY[s]} egg, ${count} left`}
                     className={`cartoon-piece-btn ${g.selected === s ? "selected" : ""}`}
                     style={{ width: s === 3 ? 80 : s === 2 ? 70 : 60, height: s === 3 ? 88 : s === 2 ? 74 : 60 }}>
-                    <GamePiece player={PLAYER_KEY(g.side)} size={SIZE_KEY[s]} />
+                    <span key={`${g.side}-${g.n}`} className={`inline-block ${g.selected === s ? "egg-hop" : "egg-in"}`} style={{ animationDelay: g.selected === s ? "0s" : `${s * 0.06}s` }}>
+                      <GamePiece player={PLAYER_KEY(g.side)} size={SIZE_KEY[s]} />
+                    </span>
                   </button>
                   <div className="text-center sm:text-left leading-[1.9] sm:w-[62px]">
                     <div className="text-[7px]" style={{ color: empty ? "#B2BEC3" : INK }}>{SIZE_KEY[s].toUpperCase()}</div>
@@ -136,7 +140,7 @@ function Match({ onMenu }: { onMenu: () => void }) {
       {/* Footer */}
       <div className="flex items-center justify-between gap-2 px-3 py-2.5 border-t-[3px]" style={{ background: INK, borderColor: INK }}>
         <div className="min-w-0">
-          <div key={footer.text} className={`text-[7px] leading-[1.7] ${thinking ? "pixel-blink" : ""}`} style={{ color: footer.color }}>{footer.text}</div>
+          <div key={footer.text} className="text-[7px] leading-[1.7] turn-in" style={{ color: footer.color }}>{footer.text}</div>
           <div className="text-[6px] mt-0.5" style={{ color: "#8A93A6" }}>
             {mode === "local" ? "LOCAL 2 PLAYER" : `VS CPU · ${DIFFICULTY[difficulty].label}`}
           </div>
@@ -155,6 +159,12 @@ function Match({ onMenu }: { onMenu: () => void }) {
   )
 }
 
+const ThinkDots = () => (
+  <span className="inline-flex gap-[3px] ml-1" aria-hidden>
+    {[0, 1, 2].map(i => <span key={i} className="think-dot w-[4px] h-[4px] bg-white" style={{ animationDelay: `${i * 0.15}s` }} />)}
+  </span>
+)
+
 function ScoreSide({ side, label, score, active }: { side: Side; label: string; score: number; active: boolean }) {
   const p1 = side === 1
   const color = p1 ? "#3F8BFF" : "#FF5C82"
@@ -162,9 +172,9 @@ function ScoreSide({ side, label, score, active }: { side: Side; label: string; 
     <div className="flex-1 text-center py-2 sm:py-2.5 px-2 transition-colors"
       style={{ background: active ? (p1 ? "#E3F0FF" : "#FFE6EE") : "#FBF8F0" }}>
       <div className="text-[6px] sm:text-[7px] mb-1 whitespace-nowrap" style={{ color: active ? color : "#AAB2BD" }}>
-        {active && p1 ? "◀ " : ""}{label}{active && !p1 ? " ▶" : ""}
+        {active && p1 ? <span className="inline-block arrow-nudge-l">◀ </span> : ""}{label}{active && !p1 ? <span className="inline-block arrow-nudge-r"> ▶</span> : ""}
       </div>
-      <div className="text-[28px] sm:text-[36px] leading-none"
+      <div className={`text-[28px] sm:text-[36px] leading-none transition-transform duration-300 ${active ? "scale-110" : "scale-95"}`}
         style={{ color: active ? color : "#C3C6CC", textShadow: `3px 3px 0 ${active ? (p1 ? "#A9CBFF" : "#FFB7C8") : "#E4E4E4"}` }}>
         <span key={score} className="score-pop">{String(score).padStart(2, "0")}</span>
       </div>
@@ -203,17 +213,17 @@ function ModeMenu({ onStart, onBack, onGoTrain }: { onStart: () => void; onBack:
       <div className="p-4 flex flex-col gap-4" style={{ background: "#FFF8E7" }}>
         <div className="text-[7px]" style={{ color: "#6C5CE7" }}>★ CHOOSE A MODE</div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button type="button" onClick={() => { sfx.click(); setMode("local") }} className="border-[3px] rounded-xl p-3 text-left transition-transform" style={card(mode === "local")}>
+          <button type="button" onClick={() => { sfx.click(); setMode("local") }} className="pop-in border-[3px] rounded-xl p-3 text-left transition-transform" style={{ ...card(mode === "local"), animationDelay: "0.06s" }}>
             <div className="flex gap-1 mb-2"><GamePiece player="player1" size="small" /><GamePiece player="player2" size="small" /></div>
             <div className="text-[8px] mb-1.5">LOCAL 2P</div>
             <div className="font-ui text-[12px] leading-snug text-[#636E72]">Two players share this device.</div>
           </button>
-          <button type="button" onClick={() => { sfx.click(); setMode("cpu") }} className="border-[3px] rounded-xl p-3 text-left transition-transform" style={card(mode === "cpu")}>
+          <button type="button" onClick={() => { sfx.click(); setMode("cpu") }} className="pop-in border-[3px] rounded-xl p-3 text-left transition-transform" style={{ ...card(mode === "cpu"), animationDelay: "0.12s" }}>
             <div className="flex gap-1 mb-2 text-[22px] leading-[35px]">🤖</div>
             <div className="text-[8px] mb-1.5">VS CPU</div>
             <div className="font-ui text-[12px] leading-snug text-[#636E72]">Play against the computer.</div>
           </button>
-          <button type="button" onClick={() => { sfx.click(); onGoTrain() }} className="border-[3px] rounded-xl p-3 text-left transition-transform" style={card(false)}>
+          <button type="button" onClick={() => { sfx.click(); onGoTrain() }} className="pop-in border-[3px] rounded-xl p-3 text-left transition-transform" style={{ ...card(false), animationDelay: "0.18s" }}>
             <div className="flex gap-1 mb-2 text-[22px] leading-[35px]">🐣</div>
             <div className="text-[8px] mb-1.5">TRAINING</div>
             <div className="font-ui text-[12px] leading-snug text-[#636E72]">Lessons, then hints for the best move.</div>
@@ -226,7 +236,7 @@ function ModeMenu({ onStart, onBack, onGoTrain }: { onStart: () => void; onBack:
             <div className="grid grid-cols-3 gap-2">
               {(Object.keys(DIFFICULTY) as Difficulty[]).map(d => (
                 <button key={d} type="button" onClick={() => { sfx.click(); setDifficulty(d) }}
-                  className="border-[3px] rounded-xl py-2 text-[8px]"
+                  className="border-[3px] rounded-xl min-h-[46px] py-2 text-[10px]"
                   style={{ ...card(difficulty === d), background: difficulty === d ? DIFFICULTY[d].color : "#FFFDF6" }}>
                   {DIFFICULTY[d].label}
                 </button>
@@ -238,7 +248,7 @@ function ModeMenu({ onStart, onBack, onGoTrain }: { onStart: () => void; onBack:
             <div className="grid grid-cols-2 gap-2">
               {([1, 2] as const).map(s => (
                 <button key={s} type="button" onClick={() => { sfx.click(); setHumanSide(s) }}
-                  className="border-[3px] rounded-xl py-2 px-2 flex items-center justify-center gap-2 text-[7px]" style={card(humanSide === s)}>
+                  className="border-[3px] rounded-xl min-h-[52px] py-2 px-2 flex items-center justify-center gap-2 text-[8px] leading-[1.6]" style={card(humanSide === s)}>
                   <GamePiece player={PLAYER_KEY(s)} size="small" scale={0.7} />
                   {s === 1 ? "P1 · BLUE · FIRST" : "P2 · PINK · SECOND"}
                 </button>
@@ -249,14 +259,14 @@ function ModeMenu({ onStart, onBack, onGoTrain }: { onStart: () => void; onBack:
 
         <div className="flex flex-wrap gap-2 justify-between items-center pt-1">
           <button type="button" onClick={() => { sfx.click(); onBack() }} className="cartoon-btn" style={{ background: "#E8E4FF" }}>◀ BACK</button>
-          <button type="button" onClick={start} className="cartoon-btn text-[9px] px-6 py-3">▶ START MATCH</button>
+          <button type="button" onClick={start} className="cartoon-btn px-6">▶ START MATCH</button>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-t-[3px] text-[6px] leading-[1.8]"
         style={{ background: INK, borderColor: INK, color: "#C9CED8" }}>
         <span>GAMES {st.played} · P1 WINS {st.p1} · P2 WINS {st.p2} · DRAWS {st.draws}</span>
-        <button type="button" className="underline" style={{ color: "#FFB49A" }}
+        <button type="button" className="underline py-2 px-1 text-[8px]" style={{ color: "#FFB49A" }}
           onClick={() => { sfx.click(); updateSaved(s => ({ ...s, scores: { local: [0, 0], cpu: [0, 0] }, stats: { played: 0, p1: 0, p2: 0, draws: 0 } })) }}>
           RESET SCORES
         </button>

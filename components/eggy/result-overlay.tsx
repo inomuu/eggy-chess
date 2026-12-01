@@ -41,10 +41,10 @@ export default function ResultOverlay({ over, cpuSide, score, onAgain, onMenu }:
         </div>
       )}
 
-      <div className="relative font-pixel border-[4px] rounded-2xl overflow-hidden w-full max-w-[340px] bg-white panel-in"
+      <div className="relative font-pixel border-[4px] rounded-2xl overflow-hidden w-full max-w-[340px] bg-white result-pop"
         style={{ borderColor: INK, boxShadow: `8px 8px 0 ${INK}` }}>
         <div className="py-3 text-center text-[11px] text-white border-b-[3px]" style={{ background: color, borderColor: INK, textShadow: "2px 2px 0 rgba(0,0,0,.35)" }}>
-          {title}
+          <span className="inline-block title-stamp">{title}</span>
         </div>
 
         <div className="px-5 pt-5 pb-4 flex flex-col items-center gap-3" style={{ background: "#FFF8E7" }}>
@@ -63,7 +63,7 @@ export default function ResultOverlay({ over, cpuSide, score, onAgain, onMenu }:
               </>
             )}
           </div>
-          {who && <div className="text-[7px] text-center leading-[1.8]" style={{ color: INK }}>{who}</div>}
+          {who && <div className="turn-in text-[7px] text-center leading-[1.8]" style={{ color: INK }}>{who}</div>}
           <div className="text-[6px] tracking-wide" style={{ color: "#8A8FA3" }}>{reason}</div>
 
           <div className="flex items-center gap-3 border-[3px] rounded-xl px-4 py-2 bg-white" style={{ borderColor: INK }}>
@@ -76,8 +76,8 @@ export default function ResultOverlay({ over, cpuSide, score, onAgain, onMenu }:
         </div>
 
         <div className="grid grid-cols-2 gap-2 px-4 py-3 border-t-[3px]" style={{ background: INK, borderColor: INK }}>
-          <button ref={againRef} type="button" onClick={onAgain} className="cartoon-btn text-[8px] py-3">▶ PLAY AGAIN</button>
-          <button type="button" onClick={onMenu} className="cartoon-btn text-[8px] py-3" style={{ background: "#E8E4FF" }}>☰ MAIN MENU</button>
+          <button ref={againRef} type="button" onClick={onAgain} className="cartoon-btn">▶ PLAY AGAIN</button>
+          <button type="button" onClick={onMenu} className="cartoon-btn" style={{ background: "#E8E4FF" }}>☰ MAIN MENU</button>
         </div>
       </div>
     </div>,

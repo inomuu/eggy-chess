@@ -18,7 +18,7 @@ export default function TrainScreen() {
       <div className="grid grid-cols-2 gap-1 p-1 rounded-xl border-[3px] bg-white font-pixel w-full max-w-[360px]" style={{ borderColor: INK, boxShadow: `3px 3px 0 ${INK}` }}>
         {(["lessons", "trainer"] as const).map(v => (
           <button key={v} type="button" onClick={() => { sfx.click(); setView(v) }} aria-pressed={view === v}
-            className="rounded-lg py-2 text-[7px] sm:text-[8px]" style={view === v ? { background: "#FDCB6E", color: INK } : { color: "#636E72" }}>
+            className="rounded-lg min-h-[44px] py-2 text-[9px] leading-[1.5]" style={view === v ? { background: "#FDCB6E", color: INK } : { color: "#636E72" }}>
             {v === "lessons" ? "🐣 LESSONS" : "★ BEST-MOVE TRAINER"}
           </button>
         ))}
@@ -68,7 +68,7 @@ function Lessons({ onTrainer }: { onTrainer: () => void }) {
         <div className="flex gap-1 px-3 py-2 border-b-[3px]" style={{ background: "#F3F1FA", borderColor: INK }}>
           {STAGES.map((s, i) => (
             <button key={s} type="button" onClick={() => go(i)} aria-label={`Stage ${i + 1}: ${s}`}
-              className="flex-1 h-6 rounded-md border-2 text-[7px]"
+              className="flex-1 h-10 rounded-lg border-2 text-[10px]"
               style={{ borderColor: INK, background: i === stage ? "#FDCB6E" : done[i] ? "#6FDC8E" : "white", color: INK }}>
               {done[i] ? "✓" : i + 1}
             </button>

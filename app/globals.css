@@ -75,9 +75,12 @@
   background: #FDCB6E;
   color: #2D3436;
   box-shadow: 4px 4px 0 #2D3436;
-  padding: 8px 16px;
+  padding: 10px 14px;
+  min-height: 46px;
+  white-space: nowrap;
+  line-height: 1.4;
   font-family: var(--font-pixel, monospace);
-  font-size: 7px;
+  font-size: 10px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -173,6 +176,44 @@
 
 .cartoon-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 #2D3436; }
 
+/* ── Extra motion ── */
+@keyframes title-wave { 0%,60%,100% { transform: translateY(0) rotate(0); } 15% { transform: translateY(-7px) rotate(-4deg); } 30% { transform: translateY(1px) rotate(2deg); } }
+.title-wave { display: inline-block; animation: title-wave 3.2s ease-in-out infinite; }
+.tab-pill { transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+@keyframes tab-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.tab-pop { animation: tab-pop .35s ease-out; }
+@keyframes turn-in { 0% { transform: translateY(110%); opacity: 0; } 70% { transform: translateY(-8%); opacity: 1; } 100% { transform: none; } }
+.turn-in { animation: turn-in .35s cubic-bezier(.3,1.4,.5,1) backwards; }
+@keyframes think-dot { 0%,100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-4px); opacity: 1; } }
+.think-dot { display: inline-block; animation: think-dot .9s ease-in-out infinite; }
+@keyframes egg-hop { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-7px) rotate(-6deg); } 50% { transform: translateY(0) scale(1.06,.94); } 75% { transform: translateY(-3px) rotate(5deg); } }
+.egg-hop { animation: egg-hop .9s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes egg-in { 0% { transform: scale(.4) translateY(8px); opacity: 0; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: none; } }
+.egg-in { animation: egg-in .35s cubic-bezier(.3,1.5,.5,1) backwards; }
+@keyframes arrow-l { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+@keyframes arrow-r { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+.arrow-nudge-l { animation: arrow-l .8s ease-in-out infinite; }
+.arrow-nudge-r { animation: arrow-r .8s ease-in-out infinite; }
+@keyframes cell-breathe { 0%,100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(.95); filter: brightness(1.08); } }
+.cartoon-cell-valid { animation: cell-breathe 1.1s ease-in-out infinite; }
+@keyframes pop-in { 0% { transform: scale(.85) translateY(12px); opacity: 0; } 70% { transform: scale(1.03); opacity: 1; } 100% { transform: none; } }
+.pop-in { animation: pop-in .4s cubic-bezier(.3,1.4,.5,1) backwards; }
+@keyframes slide-r { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slide-l { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide-from-right { animation: slide-r .3s ease-out backwards; }
+.slide-from-left { animation: slide-l .3s ease-out backwards; }
+@keyframes result-pop { 0% { transform: scale(.5) rotate(-4deg); opacity: 0; } 60% { transform: scale(1.06) rotate(1deg); opacity: 1; } 100% { transform: none; } }
+.result-pop { animation: result-pop .5s cubic-bezier(.3,1.5,.5,1) backwards; }
+@keyframes title-stamp { 0% { transform: scale(2.4); opacity: 0; } 55% { transform: scale(.9); opacity: 1; } 75% { transform: scale(1.08); } 100% { transform: none; } }
+.title-stamp { animation: title-stamp .55s ease-out .25s backwards; }
+
+/* Squish on tap — gives touch screens the feedback hover can't. */
+button { -webkit-tap-highlight-color: transparent; }
+button:not(.cartoon-btn):not(:disabled) { transition: transform .12s ease-out, background-color .2s, box-shadow .12s; }
+button:not(.cartoon-btn):not(:disabled):active { transform: scale(.93) !important; }
+.cartoon-btn:not(:disabled):active { transform: translate(4px, 4px) scale(.96); }
+
 @media (prefers-reduced-motion: reduce) {
-  .sky-cloud, .sky-bob, .sky-twinkle, .sky-dot, .sky-hop, .sky-wobble, .title-float, .hero-bounce, .confetti { animation: none !important; }
+  .sky-cloud, .sky-bob, .sky-twinkle, .sky-dot, .sky-hop, .sky-wobble, .title-float, .hero-bounce, .confetti,
+  .title-wave, .egg-hop, .cartoon-cell-valid, .arrow-nudge-l, .arrow-nudge-r, .think-dot { animation: none !important; }
 }

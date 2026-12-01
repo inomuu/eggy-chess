@@ -116,8 +116,9 @@ const PAGES: Page[] = [
 
 export default function RulesScreen({ onBack }: { onBack: () => void }) {
   const [i, setI] = useState(0)
+  const [dir, setDir] = useState<1 | -1>(1)
   const page = PAGES[i]
-  const go = (n: number) => { sfx.click(); setI(Math.max(0, Math.min(PAGES.length - 1, n))) }
+  const go = (n: number) => { sfx.click(); setDir(n < i ? -1 : 1); setI(Math.max(0, Math.min(PAGES.length - 1, n))) }
 
   return (
     <div className="w-full flex justify-center">
@@ -128,24 +129,24 @@ export default function RulesScreen({ onBack }: { onBack: () => void }) {
           <span className="text-[7px] opacity-0">0/0</span>
         </div>
 
-        <div key={i} className="panel-in px-4 py-5 flex flex-col items-center gap-5" style={{ background: "#FFF8E7" }}>
+        <div key={i} className={`${dir > 0 ? "slide-from-right" : "slide-from-left"} px-4 py-5 flex flex-col items-center gap-5`} style={{ background: "#FFF8E7" }}>
           <div className="min-h-[210px] flex items-center justify-center">{page.art}</div>
           <p className="font-ui text-[15px] leading-relaxed text-center text-[#2D3436] max-w-[400px] min-h-[78px]">{page.text}</p>
         </div>
 
         <div className="flex items-center justify-between gap-2 px-3 py-3 border-t-[3px]" style={{ background: INK, borderColor: INK }}>
-          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="cartoon-btn">◀ PREV</button>
-          <div className="flex gap-1.5" role="tablist" aria-label="Rule pages">
+          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="cartoon-btn">◀<span className="max-[359px]:hidden">&nbsp;PREV</span></button>
+          <div className="flex" role="tablist" aria-label="Rule pages">
             {PAGES.map((_, n) => (
               <button key={n} type="button" onClick={() => go(n)} aria-label={`Rule ${n + 1}`} aria-selected={n === i} role="tab"
-                className="w-2.5 h-2.5 rounded-sm border-2" style={{ borderColor: "#FFEAA7", background: n === i ? "#FFEAA7" : "transparent" }} />
+                className="w-5 h-10 flex items-center justify-center"><span className="block w-3 h-3 rounded-sm border-2" style={{ borderColor: "#FFEAA7", background: n === i ? "#FFEAA7" : "transparent" }} /></button>
             ))}
           </div>
           {i < PAGES.length - 1
-            ? <button type="button" onClick={() => go(i + 1)} className="cartoon-btn">NEXT ▶</button>
+            ? <button type="button" onClick={() => go(i + 1)} className="cartoon-btn"><span className="max-[359px]:hidden">NEXT&nbsp;</span>▶</button>
             : <button type="button" onClick={onBack} className="cartoon-btn" style={{ background: "#6FDC8E" }}>▶ PLAY</button>}
         </div>
-        <button type="button" onClick={onBack} className="w-full py-2 text-[7px] text-[#6C5CE7] bg-[#F3F1FA] hover:bg-[#E8E4FF]">◀ BACK TO GAME</button>
+        <button type="button" onClick={onBack} className="w-full min-h-[46px] text-[9px] text-[#6C5CE7] bg-[#F3F1FA] hover:bg-[#E8E4FF]">◀ BACK TO GAME</button>
       </div>
     </div>
   )
