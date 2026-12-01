@@ -1,5 +1,5 @@
 "use client"
-// The 3×3 board shared by Play and the lessons. Cells use the solver encoding (0 empty, 1-3 P1, 4-6 P2).
+// The 3×3 board used by Play. Cells use the solver encoding (0 empty, 1-3 P1, 4-6 P2).
 import type { ReactNode } from "react"
 import GamePiece from "../game-piece"
 import { owner, sizeOf } from "@/lib/eggy-solver"
