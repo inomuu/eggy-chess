@@ -227,3 +227,7 @@ span.tag-pop:not(.absolute) { animation-name: pop-in; }
 @keyframes egg-wiggle { 0%,70%,100% { transform: rotate(0); } 80% { transform: rotate(-14deg); } 90% { transform: rotate(12deg); } }
 .egg-wiggle { animation: egg-wiggle 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .best-glow, .egg-wiggle { animation: none !important; } }
+
+/* Scroll without showing a scrollbar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

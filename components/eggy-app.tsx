@@ -77,7 +77,7 @@ export default function EggyApp() {
           </nav>
 
           {/* Screens stay mounted so a match survives a trip to the rules. */}
-          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-16 sm:pb-20 px-1">
+          <div className="no-scrollbar flex-1 min-h-0 overflow-y-auto overflow-x-hidden pb-16 sm:pb-20 px-1">
             <section hidden={tab !== "play"} className="panel-in pt-1 pb-3"><PlayScreen onGoTrain={() => go("train")} /></section>
             <section hidden={tab !== "rules"} className="panel-in pt-1 pb-3"><RulesScreen onBack={() => go("play")} /></section>
             <section hidden={tab !== "train"} className="panel-in pt-1 pb-3"><TrainScreen /></section>
