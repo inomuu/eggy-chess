@@ -12,14 +12,14 @@ import { sfx } from "@/lib/sfx"
 const INK = "#2D3436"
 
 export default function TrainScreen() {
-  const [view, setView] = useState<"lessons" | "trainer">("lessons")
+  const [view, setView] = useState<"lessons" | "trainer">("trainer")
   return (
     <div className="w-full flex flex-col items-center gap-3">
       <div className="grid grid-cols-2 gap-1 p-1 rounded-xl border-[3px] bg-white font-pixel w-full max-w-[360px]" style={{ borderColor: INK, boxShadow: `3px 3px 0 ${INK}` }}>
-        {(["lessons", "trainer"] as const).map(v => (
+        {(["trainer", "lessons"] as const).map(v => (
           <button key={v} type="button" onClick={() => { sfx.click(); setView(v) }} aria-pressed={view === v}
             className="rounded-lg min-h-[44px] py-2 text-[9px] leading-[1.5]" style={view === v ? { background: "#FDCB6E", color: INK } : { color: "#636E72" }}>
-            {v === "lessons" ? "🐣 LESSONS" : "★ BEST-MOVE TRAINER"}
+            {v === "lessons" ? "🐣 LESSONS" : "★ TRAINER"}
           </button>
         ))}
       </div>

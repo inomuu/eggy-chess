@@ -226,7 +226,7 @@ function ModeMenu({ onStart, onBack, onGoTrain }: { onStart: () => void; onBack:
           <button type="button" onClick={() => { sfx.click(); onGoTrain() }} className="pop-in border-[3px] rounded-xl p-3 text-left transition-transform" style={{ ...card(false), animationDelay: "0.18s" }}>
             <div className="flex gap-1 mb-2 text-[22px] leading-[35px]">🐣</div>
             <div className="text-[8px] mb-1.5">TRAINING</div>
-            <div className="font-ui text-[12px] leading-snug text-[#636E72]">Lessons, then hints for the best move.</div>
+            <div className="font-ui text-[12px] leading-snug text-[#636E72]">Hints for the best move, plus lessons.</div>
           </button>
         </div>
 
